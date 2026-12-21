@@ -1,4 +1,4 @@
-# IPTV Playlist Builder
+[# IPTV Playlist Builder
 
 Каждый час собирает `playlist.m3u` из нескольких публичных плейлистов, оставляет только нужные группы
 и только те потоки, которые реально отдают видео. Плейлист раздаётся по постоянному URL через GitHub Pages
@@ -123,3 +123,5 @@ https://raw.githubusercontent.com/<логин>/IPTV-playlist-form-WORLD-IPTV/mai
   у вас — или наоборот. Поэтому группы с пометкой VPN исключены.
 - Источники — неофициальные сборники публичных ссылок; доступность и законность конкретных каналов зависят
   от правообладателя и страны.
+](https://github.com/andry-stream/IPTV-playlist-form-WORLD-IPTV/edit/main/README.md
+)
