@@ -1,26 +1,24 @@
 {
   "sources": [
-    {"name": "ngrch", "url": "https://raw.githubusercontent.com/ngrch/iptv/main/ru.m3u"},
-    {"name": "smolnp-stable", "url": "https://raw.githubusercontent.com/smolnp/IPTVru/gh-pages/IPTVstable.m3u8"},
-    {"name": "free-tv-rus", "url": "https://raw.githubusercontent.com/Free-TV/IPTV/refs/heads/master/playlists/playlist_russia.m3u8"},
-    {"name": "free-tv-ukraine", "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_ukraine.m3u8"},
-    {"name": "slava-67-kino", "url": "https://raw.githubusercontent.com/slava-67/TV/IPTV/kinofilm.m3u"},
-    {"name": "auto-full", "url": "https://raw.githubusercontent.com/slava-67/TV/refs/heads/IPTV/avto-full.m3u"},
-    {"name": "iptv-org", "url":"https://iptv-org.github.io/iptv/languages/rus.m3u"},
-    {"name": "iptv-org", "url":"https://iptv-org.github.io/iptv/languages/ukr.m3u"}
-  ],
+  { "name": "ngrch",           "url": "https://raw.githubusercontent.com/ngrch/iptv/master/iptv.m3u" },
+  { "name": "ngrch-full",      "url": "https://raw.githubusercontent.com/ngrch/iptv/master/iptv-all.m3u" },
+  { "name": "ngrch-music",     "url": "https://raw.githubusercontent.com/ngrch/iptv/master/music.m3u" },
+  { "name": "loganettv-sport", "url": "https://loganettv.com/sport.m3u" },
+  { "name": "smolnp",          "url": "https://raw.githubusercontent.com/smolnp/IPTVmir/gh-pages/iptvmir.m3u" },
+  { "name": "lsmacox",         "url": "https://raw.githubusercontent.com/LsMacox/iptv/main/playlist.m3u" },
+  { "name": "kramarenko",      "url": "https://raw.githubusercontent.com/OleksiiKramarenko/IPTV-playlist-form-WORLD-IPTV/main/playlist.m3u" }
+],
+
   "groups": [
-    {"name": "Основные", "match": ["основные", "общественные", "популярные"]},
-    {"name": "Украина", "match": ["ukraine"]},
-    {"name": "Новости", "match": ["информацион"]},
-    {"name": "Кинозалы", "match": ["кинозал"]},
-    {"name": "Кино и сериалы", "match": ["кино и сериалы"]},
-    {"name": "Фильмы", "match": ["kino zal", "боевики", "военное кино"]},
-    {"name": "Познавательные", "match": ["познавательн", "образовательн", "хобби", "культура"]},
-    {"name": "Развлекательные", "match": ["развлека"]},
-    {"name": "Спорт", "match": ["спорт", "sport"]},
-    {"name": "Детские", "match": ["детск", "children"]},
-    {"name": "Музыка", "match": ["музык"]}
+  { "name": "RU Общероссийские",  "match": ["Основные", "Общероссийские", "Федеральные"] },
+  { "name": "RU Региональные",    "match": ["Региональные", "Регионал"] },
+  { "name": "RU Новости",         "match": ["Новости", "Новостные", "News"] },
+  { "name": "RU Познавательные",  "match": ["Познавательные", "Наука", "Документальные", "Knowledge"] },
+  { "name": "RU Детские",         "match": ["Детские", "Детям", "Мультфильмы", "Kids"] },
+  { "name": "RU Музыка",          "match": ["Музыка", "Music"] },
+  { "name": "RU Спорт",           "match": ["Спорт", "Спортивные", "Sport"] },
+  { "name": "Кинозал",            "match": ["Кинозалы", "Кинозал", "Кино", "Фильмы", "Movie"] }
+],
   ],
   "exclude_groups": ["vpn", "регионал", "местн", "религ", "христиан", "test", "General", "Undefined", "News", "Entertainment", "Religious", "Culture", "Legislative", "Classic", "Shop", "Outdoor", "Business", "Cooking", "Public", "Weather", "Interactive"],
   "exclude_channels": ["*россия*", "*рф*", "*СССР*", "*новост*", "*суспільне*", "*нтв*", "*донбасс*", "*москва*"],
