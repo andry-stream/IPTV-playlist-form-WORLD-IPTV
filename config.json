@@ -1,26 +1,24 @@
 {
   "sources": [
-  { "name": "ngrch",           "url": "https://raw.githubusercontent.com/ngrch/iptv/master/iptv.m3u" },
-  { "name": "ngrch-full",      "url": "https://raw.githubusercontent.com/ngrch/iptv/master/iptv-all.m3u" },
-  { "name": "ngrch-music",     "url": "https://raw.githubusercontent.com/ngrch/iptv/master/music.m3u" },
-  { "name": "loganettv-sport", "url": "https://loganettv.com/sport.m3u" },
-  { "name": "smolnp",          "url": "https://raw.githubusercontent.com/smolnp/IPTVmir/gh-pages/iptvmir.m3u" },
-  { "name": "lsmacox",         "url": "https://raw.githubusercontent.com/LsMacox/iptv/main/playlist.m3u" },
-  { "name": "kramarenko",      "url": "https://raw.githubusercontent.com/OleksiiKramarenko/IPTV-playlist-form-WORLD-IPTV/main/playlist.m3u" }
-],
-
-  "groups": [
-  { "name": "RU Общероссийские",  "match": ["Основные", "Общероссийские", "Федеральные"] },
-  { "name": "RU Региональные",    "match": ["Региональные", "Регионал"] },
-  { "name": "RU Новости",         "match": ["Новости", "Новостные", "News"] },
-  { "name": "RU Познавательные",  "match": ["Познавательные", "Наука", "Документальные", "Knowledge"] },
-  { "name": "RU Детские",         "match": ["Детские", "Детям", "Мультфильмы", "Kids"] },
-  { "name": "RU Музыка",          "match": ["Музыка", "Music"] },
-  { "name": "RU Спорт",           "match": ["Спорт", "Спортивные", "Sport"] },
-  { "name": "Кинозал",            "match": ["Кинозалы", "Кинозал", "Кино", "Фильмы", "Movie"] }
-],
+    { "name": "ngrch",           "url": "https://raw.githubusercontent.com/ngrch/iptv/master/iptv.m3u" },
+    { "name": "ngrch-full",      "url": "https://raw.githubusercontent.com/ngrch/iptv/master/iptv-all.m3u" },
+    { "name": "ngrch-music",     "url": "https://raw.githubusercontent.com/ngrch/iptv/master/music.m3u" },
+    { "name": "loganettv-sport", "url": "https://loganettv.com/sport.m3u" },
+    { "name": "smolnp",          "url": "https://raw.githubusercontent.com/smolnp/IPTVmir/gh-pages/iptvmir.m3u" },
+    { "name": "lsmacox",         "url": "https://raw.githubusercontent.com/LsMacox/iptv/main/playlist.m3u" },
+    { "name": "kramarenko",      "url": "https://raw.githubusercontent.com/OleksiiKramarenko/IPTV-playlist-form-WORLD-IPTV/main/playlist.m3u" }
   ],
-  "exclude_groups": ["vpn", "регионал", "местн", "религ", "христиан", "test", "General", "Undefined", "News", "Entertainment", "Religious", "Culture", "Legislative", "Classic", "Shop", "Outdoor", "Business", "Cooking", "Public", "Weather", "Interactive"],
+  "groups": [
+    { "name": "RU Общероссийские",  "match": ["Основные", "Общероссийские", "Федеральные"] },
+    { "name": "RU Региональные",    "match": ["Региональные", "Регионал"] },
+    { "name": "RU Новости",         "match": ["Новости", "Новостные", "News"] },
+    { "name": "RU Познавательные",  "match": ["Познавательные", "Наука", "Документальные", "Knowledge"] },
+    { "name": "RU Детские",         "match": ["Детские", "Детям", "Мультфильмы", "Kids"] },
+    { "name": "RU Музыка",          "match": ["Музыка", "Music"] },
+    { "name": "RU Спорт",           "match": ["Спорт", "Спортивные", "Sport"] },
+    { "name": "Кинозал",            "match": ["Кинозалы", "Кинозал", "Кино", "Фильмы", "Movie"] }
+  ],
+  "exclude_groups": ["vpn", "местн", "религ", "христиан", "test", "General", "Undefined", "Entertainment", "Religious", "Culture", "Legislative", "Classic", "Shop", "Outdoor", "Business", "Cooking", "Public", "Weather", "Interactive"],
   "exclude_channels": ["*россия*", "*рф*", "*СССР*", "*новост*", "*суспільне*", "*нтв*", "*донбасс*", "*москва*"],
   "skip_vod_files": true,
   "check": {
