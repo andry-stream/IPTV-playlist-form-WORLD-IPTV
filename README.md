@@ -125,3 +125,8 @@ https://raw.githubusercontent.com/<логин>/IPTV-playlist-form-WORLD-IPTV/mai
   от правообладателя и страны.
 ](https://github.com/andry-stream/IPTV-playlist-form-WORLD-IPTV/edit/main/README.md
 )
+## Благодарности
+
+Это форк проекта [OleksiiKramarenko/IPTV-playlist-form-WORLD-IPTV](https://github.com/OleksiiKramarenko/IPTV-playlist-form-WORLD-IPTV).
+Конфигурация доработана под собственные категории каналов (общероссийские, новости, познавательные,
+детские, музыка, спорт, кинозал).
