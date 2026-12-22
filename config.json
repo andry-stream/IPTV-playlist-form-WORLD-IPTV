@@ -5,20 +5,88 @@
       "url": "https://raw.githubusercontent.com/Voxlist/voxlist/main/voxlist.m3u"
     },
     {
-      "name": "bugsfreeweb-ru",
-      "url": "https://raw.githubusercontent.com/bugsfreeweb/LiveTVCollector/main/LiveTV/Russia.m3u"
+      "name": "bugsfreeweb-livetv",
+      "url": "https://raw.githubusercontent.com/bugsfreeweb/LiveTVCollector/refs/heads/main/LiveTV/Russia/LiveTV.m3u"
     },
     {
       "name": "slava67-tva",
-      "url": "https://raw.githubusercontent.com/slava-67/TV/IPTV/avto-iptv-tva.m3u"
+      "url": "https://raw.githubusercontent.com/slava-67/TV/refs/heads/IPTV/avto-iptv-tva.m3u"
     },
     {
-      "name": "dimonovich",
-      "url": "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/.m3u"
+      "name": "slava67-kino-plus",
+      "url": "https://raw.githubusercontent.com/slava-67/TV/refs/heads/IPTV/kino-plus.m3u"
     },
     {
-      "name": "droptv-mega",
-      "url": "https://raw.githubusercontent.com/IPTVRU2026/IPTVMIR/main/IPTV_MEGA_PLAYLIST.m3u"
+      "name": "slava67-kinofilm",
+      "url": "https://raw.githubusercontent.com/slava-67/TV/refs/heads/IPTV/kinofilm.m3u"
+    },
+    {
+      "name": "slava67-tva5",
+      "url": "https://raw.githubusercontent.com/slava-67/TV/refs/heads/IPTV/tva5.m3u"
+    },
+    {
+      "name": "slava67-poznavat",
+      "url": "https://raw.githubusercontent.com/slava-67/TV/refs/heads/IPTV/poznavatelni.m3u"
+    },
+    {
+      "name": "slava67-sport",
+      "url": "https://raw.githubusercontent.com/slava-67/TV/refs/heads/IPTV/sport.m3u"
+    },
+    {
+      "name": "slava67-kids",
+      "url": "https://raw.githubusercontent.com/slava-67/TV/refs/heads/IPTV/kids.m3u"
+    },
+    {
+      "name": "dimonovich-films",
+      "url": "https://raw.githubusercontent.com/Dimonovich/TV/refs/heads/Dimonovich/FREE/FILMS.m3u"
+    },
+    {
+      "name": "dimonovich-tv",
+      "url": "https://raw.githubusercontent.com/Dimonovich/TV/refs/heads/Dimonovich/FREE/TV"
+    },
+    {
+      "name": "bormanulik",
+      "url": "https://raw.githubusercontent.com/bormanulik/TV/refs/heads/main/list.m3u"
+    },
+    {
+      "name": "denismf",
+      "url": "https://raw.githubusercontent.com/DenisMF/iptv/refs/heads/main/iptvrch.m3u"
+    },
+    {
+      "name": "denisskashin-cinema",
+      "url": "https://raw.githubusercontent.com/denisskashin/iptv/refs/heads/main/tv/cinema.m3u"
+    },
+    {
+      "name": "romzes25-dv",
+      "url": "https://raw.githubusercontent.com/Romzes25/playlistTV/refs/heads/master/ip_playlistTV_DV.m3u"
+    },
+    {
+      "name": "romzes25-films",
+      "url": "https://raw.githubusercontent.com/Romzes25/playlistTV/refs/heads/master/playlistFilms.m3u"
+    },
+    {
+      "name": "naggdd-ru-full",
+      "url": "https://raw.githubusercontent.com/naggdd/iptv/refs/heads/main/ru_full.m3u"
+    },
+    {
+      "name": "tivinor",
+      "url": "https://raw.githubusercontent.com/Tivinor/tivinor/refs/heads/main/tivinor.m3u"
+    },
+    {
+      "name": "tvmyru-free2",
+      "url": "https://raw.githubusercontent.com/tvmyru/freeiptv/refs/heads/main/free-2"
+    },
+    {
+      "name": "technobro",
+      "url": "https://raw.githubusercontent.com/masenka25/tv/refs/heads/main/TechnoBro.m3u"
+    },
+    {
+      "name": "ufotvm",
+      "url": "https://raw.githubusercontent.com/UFOTVM/TV/refs/heads/main/ufo.m3u"
+    },
+    {
+      "name": "suzus-tv",
+      "url": "https://raw.githubusercontent.com/suzustv-create/IPTV/refs/heads/main/SuzuSCloudFreeGedemTvNET.m3u"
     },
     {
       "name": "ngrch",
@@ -42,7 +110,11 @@
     },
     {
       "name": "kramarenko",
-      "url": "https://raw.githubusercontent.com/OleksiiKramarenko/IPTV-playlist-form-WORLD-IPTV/main/playlist.m3u"
+      "url": "https://raw.githubusercontent.com/OleksiiKramarenko/IPTV-playlist-form-WORLD-IPTV/refs/heads/main/playlist.m3u"
+    },
+    {
+      "name": "droptv-mega",
+      "url": "https://raw.githubusercontent.com/IPTVRU2026/IPTVMIR/main/IPTV_MEGA_PLAYLIST.m3u"
     }
   ],
   "groups": [
