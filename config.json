@@ -6,7 +6,7 @@
     },
     {
       "name": "bugsfreeweb-ru",
-      "url": "https://raw.githubusercontent.com/bugsfreeweb/LiveTVCollector/main/LiveTV/Russia/Russia.m3u"
+      "url": "https://raw.githubusercontent.com/bugsfreeweb/LiveTVCollector/main/LiveTV/Russia"
     },
     {
       "name": "slava67-tva",
@@ -113,20 +113,21 @@
       ]
     },
     {
-      "name": "Кино",
-      "match": [
-        "Кино",
-        "Фильмов",
-        "Фильмы",
-        "Movie",
-        "Kinowalk"
-      ]
-    },
-    {
       "name": "Кинозал",
       "match": [
         "Кинозалы",
-        "Кинозал"
+        "Кинозал",
+        "Киноканал",
+        "Фильмов",
+        "Кинопремьер"
+      ]
+    },
+    {
+      "name": "Кино",
+      "match": [
+        "Кино",
+        "Фильм",
+        "Movie"
       ]
     }
   ],
@@ -170,8 +171,7 @@
       "https://iptvx.one/epg/epg_lite.xml.gz"
     ],
     "skip_groups": [
-      "Кинозал",
-      "Кино"
+      "Кинозал"
     ],
     "aliases": {}
   },
