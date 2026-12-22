@@ -1,25 +1,156 @@
 {
   "sources": [
-    { "name": "ngrch",           "url": "https://raw.githubusercontent.com/ngrch/iptv/master/iptv.m3u" },
-    { "name": "ngrch-full",      "url": "https://raw.githubusercontent.com/ngrch/iptv/master/iptv-all.m3u" },
-    { "name": "ngrch-music",     "url": "https://raw.githubusercontent.com/ngrch/iptv/master/music.m3u" },
-    { "name": "loganettv-sport", "url": "https://loganettv.com/sport.m3u" },
-    { "name": "smolnp",          "url": "https://raw.githubusercontent.com/smolnp/IPTVmir/gh-pages/iptvmir.m3u" },
-    { "name": "lsmacox",         "url": "https://raw.githubusercontent.com/LsMacox/iptv/main/playlist.m3u" },
-    { "name": "kramarenko",      "url": "https://raw.githubusercontent.com/OleksiiKramarenko/IPTV-playlist-form-WORLD-IPTV/main/playlist.m3u" }
+    {
+      "name": "voxlist",
+      "url": "https://raw.githubusercontent.com/Voxlist/voxlist/main/voxlist.m3u"
+    },
+    {
+      "name": "bugsfreeweb-ru",
+      "url": "https://raw.githubusercontent.com/bugsfreeweb/LiveTVCollector/main/LiveTV/Russia/Russia.m3u"
+    },
+    {
+      "name": "slava67-tva",
+      "url": "https://raw.githubusercontent.com/slava-67/TV/IPTV/avto-iptv-tva.m3u"
+    },
+    {
+      "name": "dimonovich",
+      "url": "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/.m3u"
+    },
+    {
+      "name": "droptv-mega",
+      "url": "https://raw.githubusercontent.com/IPTVRU2026/IPTVMIR/main/IPTV_MEGA_PLAYLIST.m3u"
+    },
+    {
+      "name": "ngrch",
+      "url": "https://raw.githubusercontent.com/ngrch/iptv/master/iptv.m3u"
+    },
+    {
+      "name": "ngrch-full",
+      "url": "https://raw.githubusercontent.com/ngrch/iptv/master/iptv-all.m3u"
+    },
+    {
+      "name": "ngrch-music",
+      "url": "https://raw.githubusercontent.com/ngrch/iptv/master/music.m3u"
+    },
+    {
+      "name": "loganettv-sport",
+      "url": "https://loganettv.com/sport.m3u"
+    },
+    {
+      "name": "lsmacox",
+      "url": "https://raw.githubusercontent.com/LsMacox/iptv/main/playlist.m3u"
+    },
+    {
+      "name": "kramarenko",
+      "url": "https://raw.githubusercontent.com/OleksiiKramarenko/IPTV-playlist-form-WORLD-IPTV/main/playlist.m3u"
+    }
   ],
   "groups": [
-    { "name": "RU Общероссийские",  "match": ["Основные", "Общероссийские", "Федеральные"] },
-    { "name": "RU Региональные",    "match": ["Региональные", "Регионал"] },
-    { "name": "RU Новости",         "match": ["Новости", "Новостные", "News"] },
-    { "name": "RU Познавательные",  "match": ["Познавательные", "Наука", "Документальные", "Knowledge"] },
-    { "name": "RU Детские",         "match": ["Детские", "Детям", "Мультфильмы", "Kids"] },
-    { "name": "RU Музыка",          "match": ["Музыка", "Music"] },
-    { "name": "RU Спорт",           "match": ["Спорт", "Спортивные", "Sport"] },
-    { "name": "Кинозал",            "match": ["Кинозалы", "Кинозал", "Кино", "Фильмы", "Movie"] }
+    {
+      "name": "Общероссийские",
+      "match": [
+        "Основные",
+        "Общероссийские",
+        "Федеральные"
+      ]
+    },
+    {
+      "name": "Плюсовые",
+      "match": [
+        "Плюсовые",
+        "Сдвиг",
+        "+2",
+        "+4",
+        "+7"
+      ]
+    },
+    {
+      "name": "Региональные",
+      "match": [
+        "Региональные",
+        "Регионал"
+      ]
+    },
+    {
+      "name": "Новости",
+      "match": [
+        "Новости",
+        "Новостные",
+        "News"
+      ]
+    },
+    {
+      "name": "Познавательные",
+      "match": [
+        "Познавательные",
+        "Наука",
+        "Документальные",
+        "Knowledge"
+      ]
+    },
+    {
+      "name": "Детские",
+      "match": [
+        "Детские",
+        "Детям",
+        "Мультфильмы",
+        "Kids"
+      ]
+    },
+    {
+      "name": "Музыка",
+      "match": [
+        "Музыка",
+        "Music"
+      ]
+    },
+    {
+      "name": "Спорт",
+      "match": [
+        "Спорт",
+        "Спортивные",
+        "Sport"
+      ]
+    },
+    {
+      "name": "Кино",
+      "match": [
+        "Кино",
+        "Фильмов",
+        "Фильмы",
+        "Movie",
+        "Kinowalk"
+      ]
+    },
+    {
+      "name": "Кинозал",
+      "match": [
+        "Кинозалы",
+        "Кинозал"
+      ]
+    }
   ],
-  "exclude_groups": ["vpn", "местн", "религ", "христиан", "test", "General", "Undefined", "Entertainment", "Religious", "Culture", "Legislative", "Classic", "Shop", "Outdoor", "Business", "Cooking", "Public", "Weather", "Interactive"],
-  "exclude_channels": ["*россия*", "*рф*", "*СССР*", "*новост*", "*суспільне*", "*нтв*", "*донбасс*", "*москва*"],
+  "exclude_groups": [
+    "vpn",
+    "местн",
+    "религ",
+    "христиан",
+    "General",
+    "Undefined",
+    "Entertainment",
+    "Religious",
+    "Culture",
+    "Legislative",
+    "Classic",
+    "Shop",
+    "Outdoor",
+    "Business",
+    "Cooking",
+    "Public",
+    "Weather",
+    "Interactive"
+  ],
+  "exclude_channels": [],
   "skip_vod_files": true,
   "check": {
     "timeout": 8,
@@ -36,34 +167,13 @@
   },
   "epg": {
     "urls": [
-      "https://iptvx.one/epg/epg_lite.xml.gz",
-      "https://epgshare01.online/epgshare01/epg_ripper_UA1.xml.gz"
+      "https://iptvx.one/epg/epg_lite.xml.gz"
     ],
-    "skip_groups": ["Фильмы"],
-    "aliases": {
-      "Pershyi": "ua-pershy",
-      "1+1 Ukraina": "1plus1-ukraina",
-      "Inter": "inter-ua",
-      "Novyi Kanal": "novy-kanal-ua",
-      "24 Kanal": "24news-ua",
-      "5 Kanal": "5kanal-ua",
-      "TET": "tet-ua",
-      "M1": "m1-ua",
-      "M2": "m2-ua",
-      "Mega": "mega-ua",
-      "NTN": "ntn-ua",
-      "CK 1": "ck1-ua",
-      "TVA": "tva-ua",
-      "Enter-Film": "enter-film",
-      "Suspilne Kultura": "kultura-ua",
-      "Suspilne Sport": "suspilne-sport-ua",
-      "Піксель TV": "pixel",
-      "Pervyy gorodskoy Odessa": "pervy-gorodskoy-odessa",
-      "Investigation Discovery": "id-xtra-eu",
-      "K1": "k1-ua",
-      "ITV": "itv-ua",
-      "Суспільне Kropyvnytskyi": "ua-kropyvnycky"
-    }
+    "skip_groups": [
+      "Кинозал",
+      "Кино"
+    ],
+    "aliases": {}
   },
   "health_file": "health.json"
 }
