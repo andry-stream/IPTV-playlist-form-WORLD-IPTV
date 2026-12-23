@@ -250,15 +250,15 @@
     "Interactive"
   ],
   "exclude_channels": [
-    "Moldova",
-    "Qazaqstan",
-    "Kazakhstan",
-    "NDTV",
-    "Friesland",
-    "zbekiston",
-    "Leomax",
-    "Shopping Live"
-  ],
+  "Moldova*",
+  "Qazaqstan*",
+  "Kazakhstan*",
+  "NDTV*",
+  "Friesland*",
+  "*zbekiston*",
+  "Leomax*",
+  "Shopping Live*"
+],
   "exclude_url_patterns": [
     "hls-vod",
     "anwap",
