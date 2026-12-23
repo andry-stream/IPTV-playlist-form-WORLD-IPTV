@@ -68,6 +68,7 @@ class Config:
     retired_file: str
     exclude_url_patterns: tuple[str, ...] = ()
     name_groups: tuple[GroupRule, ...] = ()
+    url_groups: tuple[GroupRule, ...] = ()
 
 
 def load_config(path: Path) -> Config:
@@ -101,7 +102,8 @@ def parse_config(raw: Any) -> Config:
             _lower_strings(raw.get("exclude_url_patterns", []), "exclude_url_patterns")
         ),
         name_groups=_parse_name_groups(raw.get("name_groups", [])),
-        skip_vod_files=bool(raw.get("skip_vod_files", True)),
+                url_groups=_parse_name_groups(raw.get("url_groups", [])),
+skip_vod_files=bool(raw.get("skip_vod_files", True)),
         check=_parse_check(raw.get("check", {})),
         output=_parse_output(raw.get("output", {})),
         epg=_parse_epg(raw.get("epg", {})),
