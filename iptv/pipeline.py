@@ -79,8 +79,12 @@ def select_entries(results: Sequence[SourceResult], config: Config) -> list[m3u.
                 continue
             if is_excluded(entry.name, config.exclude_channels):
                 continue
-            group = classify_name(entry.name, config.name_groups) or classify(
-                entry.group, config.groups, config.exclude_groups
+            group = (
+                classify_name(entry.name, config.name_groups)
+                or classify_name(entry.url, getattr(config, "url_groups", ()))
+                or classify(
+                    entry.group, config.groups, config.exclude_groups
+                )
             )
             if group is None:
                 continue
@@ -93,8 +97,8 @@ def select_entries(results: Sequence[SourceResult], config: Config) -> list[m3u.
 def select_previous(entries: Sequence[m3u.Entry], config: Config) -> list[m3u.Entry]:
     """Channels of the last published playlist, re-checked like any source but with the lowest priority.
 
-    A channel a source has dropped stays while its stream still plays; exclusions, URL filters
-    and name-based group rules still apply, so the playlist can be cleaned up through config.json.
+    A channel a source has dropped stays while its stream still plays; exclusions, URL filters,
+    name- and URL-based group rules still apply, so the playlist can be cleaned up through config.json.
     """
     kept: list[m3u.Entry] = []
     for entry in entries:
@@ -102,7 +106,11 @@ def select_previous(entries: Sequence[m3u.Entry], config: Config) -> list[m3u.En
             continue
         if not is_carried(entry, config):
             continue
-        group = classify_name(entry.name, config.name_groups) or entry.group
+        group = (
+            classify_name(entry.name, config.name_groups)
+            or classify_name(entry.url, getattr(config, "url_groups", ()))
+            or entry.group
+        )
         kept.append(replace(entry, group=group))
     log.info("  previous playlist: kept %d/%d entries", len(kept), len(entries))
     return kept
