@@ -203,6 +203,77 @@
       ]
     }
   ],
+  "exclude_groups": [
+    "vpn",
+    "местн",
+    "религ",
+    "христиан",
+    "General",
+    "Undefined",
+    "Entertainment",
+    "Religious",
+    "Culture",
+    "Legislative",
+    "Classic",
+    "Shop",
+    "Outdoor",
+    "Business",
+    "Cooking",
+    "Public",
+    "Weather",
+    "Interactive"
+  ],
+  "exclude_channels": [
+    "Moldova*",
+    "Qazaqstan*",
+    "Kazakhstan*",
+    "NDTV*",
+    "Friesland*",
+    "*zbekiston*",
+    "Leomax*",
+    "Shopping Live*",
+    "ShoppingLive*",
+    "BBC*",
+    "Euronews*",
+    "Arabica*",
+    "Bibel TV*",
+    "MTV FR*",
+    "MTV Polska*",
+    "ESPN*",
+    "Polsat*",
+    "*Handboll*"
+  ],
+  "skip_vod_files": true,
+  "check": {
+    "timeout": 8,
+    "workers": 60,
+    "history_size": 10,
+    "grace_fails": 2,
+    "stub_min_channels": 3,
+    "retire_days": 30
+  },
+  "output": {
+    "file": "playlist.m3u",
+    "min_channels": 100,
+    "min_ratio": 0.5
+  },
+  "epg": {
+    "urls": [
+      "https://iptvx.one/epg/epg_lite.xml.gz"
+    ],
+    "skip_groups": [
+      "Кинозал"
+    ],
+    "aliases": {}
+  },
+  "health_file": "health.json",
+  "exclude_url_patterns": [
+    "hls-vod",
+    "anwap",
+    "ruruvideo",
+    "kinoleha",
+    "ashdi"
+  ],
   "name_groups": [
     {
       "name": "Кинозал",
@@ -228,66 +299,5 @@
         "+7"
       ]
     }
-  ],
-  "exclude_groups": [
-    "vpn",
-    "местн",
-    "религ",
-    "христиан",
-    "General",
-    "Undefined",
-    "Entertainment",
-    "Religious",
-    "Culture",
-    "Legislative",
-    "Classic",
-    "Shop",
-    "Outdoor",
-    "Business",
-    "Cooking",
-    "Public",
-    "Weather",
-    "Interactive"
-  ],
-  "exclude_channels": [
-  "Moldova*",
-  "Qazaqstan*",
-  "Kazakhstan*",
-  "NDTV*",
-  "Friesland*",
-  "*zbekiston*",
-  "Leomax*",
-  "Shopping Live*"
-],
-  "exclude_url_patterns": [
-    "hls-vod",
-    "anwap",
-    "ruruvideo",
-    "kinoleha",
-    "ashdi"
-  ],
-  "skip_vod_files": true,
-  "check": {
-    "timeout": 8,
-    "workers": 60,
-    "history_size": 10,
-    "grace_fails": 2,
-    "stub_min_channels": 3,
-    "retire_days": 30
-  },
-  "output": {
-    "file": "playlist.m3u",
-    "min_channels": 100,
-    "min_ratio": 0.5
-  },
-  "epg": {
-    "urls": [
-      "https://iptvx.one/epg/epg_lite.xml.gz"
-    ],
-    "skip_groups": [
-      "Кинозал"
-    ],
-    "aliases": {}
-  },
-  "health_file": "health.json"
+  ]
 }
