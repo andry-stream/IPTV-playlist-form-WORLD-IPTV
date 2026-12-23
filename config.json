@@ -203,6 +203,32 @@
       ]
     }
   ],
+  "name_groups": [
+    {
+      "name": "Кинозал",
+      "match": [
+        "кинозал",
+        "kinozal",
+        "bcu",
+        "box",
+        "cineman",
+        "goldline",
+        "kernel",
+        "city eden",
+        "iptvplay",
+        "kinomix"
+      ]
+    },
+    {
+      "name": "Плюсовые",
+      "match": [
+        "+1",
+        "+2",
+        "+4",
+        "+7"
+      ]
+    }
+  ],
   "exclude_groups": [
     "vpn",
     "местн",
@@ -224,6 +250,13 @@
     "Interactive"
   ],
   "exclude_channels": [],
+  "exclude_url_patterns": [
+    "hls-vod",
+    "anwap",
+    "ruruvideo",
+    "kinoleha",
+    "ashdi"
+  ],
   "skip_vod_files": true,
   "check": {
     "timeout": 8,
