@@ -66,6 +66,8 @@ class Config:
     epg: EpgSettings
     health_file: str
     retired_file: str
+    exclude_url_patterns: tuple[str, ...] = ()
+    name_groups: tuple[GroupRule, ...] = ()
 
 
 def load_config(path: Path) -> Config:
@@ -95,6 +97,10 @@ def parse_config(raw: Any) -> Config:
         groups=groups,
         exclude_groups=tuple(_lower_strings(raw.get("exclude_groups", []), "exclude_groups")),
         exclude_channels=tuple(_lower_strings(raw.get("exclude_channels", []), "exclude_channels")),
+        exclude_url_patterns=tuple(
+            _lower_strings(raw.get("exclude_url_patterns", []), "exclude_url_patterns")
+        ),
+        name_groups=_parse_name_groups(raw.get("name_groups", [])),
         skip_vod_files=bool(raw.get("skip_vod_files", True)),
         check=_parse_check(raw.get("check", {})),
         output=_parse_output(raw.get("output", {})),
@@ -109,6 +115,12 @@ def _require_list(raw: dict, key: str) -> list:
     if not isinstance(value, list):
         raise ConfigError(f"'{key}' must be a list")
     return value
+
+
+def _parse_name_groups(raw: Any) -> tuple[GroupRule, ...]:
+    if not isinstance(raw, list):
+        raise ConfigError("'name_groups' must be a list")
+    return tuple(_parse_group(g) for g in raw)
 
 
 def _lower_strings(values: Any, field: str) -> list[str]:
