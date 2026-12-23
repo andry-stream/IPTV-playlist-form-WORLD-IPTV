@@ -31,3 +31,16 @@ def classify(title: str, rules: Sequence[GroupRule], exclude: Sequence[str]) -> 
         if any(pattern in normalized for pattern in rule.match):
             return rule.name
     return None
+
+
+def classify_name(name: str, rules: Sequence[GroupRule]) -> Optional[str]:
+    """Match a channel NAME against name_groups rules.
+
+    Checked before the source group, so a name like 'BCU Премьера' goes to Кинозал
+    even when its source group says 'Кино'. Returns None when no rule matches.
+    """
+    normalized = normalize_group(name)
+    for rule in rules:
+        if any(pattern in normalized for pattern in rule.match):
+            return rule.name
+    return None
