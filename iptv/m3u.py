@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Iterable
+from typing import Iterable, Sequence
 
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
 VOD_EXTENSIONS = (".mp4", ".mkv", ".avi", ".mov", ".flv", ".wmv", ".asf", ".webm", ".mpg", ".mpeg")
@@ -60,6 +60,12 @@ def _extract_title(line: str) -> str:
 def is_vod_file(url: str) -> bool:
     path = url.split("?", 1)[0].lower()
     return path.endswith(VOD_EXTENSIONS)
+
+
+def is_vod_url(url: str, patterns: Sequence[str] = ()) -> bool:
+    """Substring patterns from config.exclude_url_patterns matched against the stream URL."""
+    lowered = url.lower()
+    return any(pattern in lowered for pattern in patterns)
 
 
 def render(entries: Iterable[Entry], epg_urls: Iterable[str] = ()) -> str:
