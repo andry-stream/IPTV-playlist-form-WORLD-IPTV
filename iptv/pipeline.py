@@ -13,7 +13,7 @@ from .channels import Channel, is_excluded, merge
 from .checker import check_urls
 from .config import Config
 from .epg import enrich, fetch_index
-from .groups import classify, is_excluded_group
+from .groups import classify, classify_name, is_excluded_group
 from .health import Health, load_health, pick_url, save_health, update_health
 from .retired import load_retired, save_retired, update_retired
 from .sources import SourceResult, fetch_sources
@@ -75,9 +75,13 @@ def select_entries(results: Sequence[SourceResult], config: Config) -> list[m3u.
         for entry in result.entries:
             if config.skip_vod_files and m3u.is_vod_file(entry.url):
                 continue
+            if m3u.is_vod_url(entry.url, config.exclude_url_patterns):
+                continue
             if is_excluded(entry.name, config.exclude_channels):
                 continue
-            group = classify(entry.group, config.groups, config.exclude_groups)
+            group = classify_name(entry.name, config.name_groups) or classify(
+                entry.group, config.groups, config.exclude_groups
+            )
             if group is None:
                 continue
             selected.append(replace(entry, group=group))
@@ -89,10 +93,17 @@ def select_entries(results: Sequence[SourceResult], config: Config) -> list[m3u.
 def select_previous(entries: Sequence[m3u.Entry], config: Config) -> list[m3u.Entry]:
     """Channels of the last published playlist, re-checked like any source but with the lowest priority.
 
-    A channel a source has dropped stays while its stream still plays; exclusions and
-    removed groups still apply, so the playlist can be cleaned up through config.json.
+    A channel a source has dropped stays while its stream still plays; exclusions, URL filters
+    and name-based group rules still apply, so the playlist can be cleaned up through config.json.
     """
-    kept = [e for e in entries if is_carried(e, config)]
+    kept: list[m3u.Entry] = []
+    for entry in entries:
+        if m3u.is_vod_url(entry.url, config.exclude_url_patterns):
+            continue
+        if not is_carried(entry, config):
+            continue
+        group = classify_name(entry.name, config.name_groups) or entry.group
+        kept.append(replace(entry, group=group))
     log.info("  previous playlist: kept %d/%d entries", len(kept), len(entries))
     return kept
 
