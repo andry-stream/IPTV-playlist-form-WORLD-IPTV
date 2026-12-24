@@ -115,6 +115,26 @@
     {
       "name": "droptv-mega",
       "url": "https://raw.githubusercontent.com/IPTVRU2026/IPTVMIR/main/IPTV_MEGA_PLAYLIST.m3u"
+    },
+    {
+      "name": "slava67-iptv",
+      "url": "https://raw.githubusercontent.com/slava-67/TV/refs/heads/IPTV/iptv.m3u"
+    },
+    {
+      "name": "iman-py-rus-all",
+      "url": "https://iman-py.github.io/open-tv-atlas/playlists/rus/all.m3u"
+    },
+    {
+      "name": "telekarta",
+      "url": "https://telekarta-tv.ru/wp-content/uploads/ru-all-1.m3u"
+    },
+    {
+      "name": "dearbulut-rus",
+      "url": "https://dearbulut.github.io/iptv/playlists/language/rus.m3u"
+    },
+    {
+      "name": "kittv-rus",
+      "url": "https://kittv.ru/rus.m3u"
     }
   ],
   "groups": [
@@ -1219,7 +1239,12 @@
     "info sport*",
     "nashe radio ukt*",
     "nova news*",
-    "kidsstars*"
+    "kidsstars*",
+    "*неисправен",
+    "*неисправен*",
+    "*urlerror*",
+    "рика и морти*",
+    "неисправен*"
   ],
   "skip_vod_files": true,
   "check": {
@@ -1268,7 +1293,15 @@
         "*новокузнецк*",
         "*екатеринбург*",
         "*ставрополь*",
-        "78санктпетербург*"
+        "78санктпетербург*",
+        "лентв*",
+        "*лентв*",
+        "лен тв*",
+        "ника*",
+        "*ника тв*",
+        "тмк*",
+        "*андийцы*",
+        "*рифей*"
       ]
     },
     {
