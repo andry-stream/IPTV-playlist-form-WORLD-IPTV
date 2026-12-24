@@ -37,19 +37,9 @@ def run(config: Config, base_dir: Path, force: bool = False) -> int:
     carried = select_previous(previous_entries, config)
     retired_path = base_dir / config.retired_file
     waiting = [r for r in load_retired(retired_path) if is_carried(r.entry, config)]
-    waiting_entries = [
-        replace(
-            r.entry,
-            group=(
-                classify_name(r.entry.name, config.name_groups)
-                or classify_name(r.entry.url, getattr(config, "url_groups", ()))
-                or r.entry.group
-            ),
-        )
-        for r in waiting
-    ]
     log.info("  waiting list: %d channels", len(waiting))
-    channels = merge(select_entries(results, config) + carried + waiting_entries)
+    channels = merge(select_entries(results, config) + carried + [r.entry for r in waiting])
+    channels = enforce_rules(channels, config)
     log.info("Channels after filtering and merging: %d", len(channels))
 
     urls = [u for ch in channels for u in ch.urls]
@@ -92,10 +82,8 @@ def select_entries(results: Sequence[SourceResult], config: Config) -> list[m3u.
                 continue
             group = (
                 classify_name(entry.name, config.name_groups)
-                or classify_name(entry.url, getattr(config, "url_groups", ()))
-                or classify(
-                    entry.group, config.groups, config.exclude_groups
-                )
+                or url_group([entry.url], getattr(config, "url_groups", ()))
+                or classify(entry.group, config.groups, config.exclude_groups)
             )
             if group is None:
                 continue
@@ -108,8 +96,8 @@ def select_entries(results: Sequence[SourceResult], config: Config) -> list[m3u.
 def select_previous(entries: Sequence[m3u.Entry], config: Config) -> list[m3u.Entry]:
     """Channels of the last published playlist, re-checked like any source but with the lowest priority.
 
-    A channel a source has dropped stays while its stream still plays; exclusions, URL filters,
-    name- and URL-based group rules still apply, so the playlist can be cleaned up through config.json.
+    A channel a source has dropped stays while its stream still plays; exclusions, URL filters
+    and name-based group rules still apply, so the playlist can be cleaned up through config.json.
     """
     kept: list[m3u.Entry] = []
     for entry in entries:
@@ -119,7 +107,7 @@ def select_previous(entries: Sequence[m3u.Entry], config: Config) -> list[m3u.En
             continue
         group = (
             classify_name(entry.name, config.name_groups)
-            or classify_name(entry.url, getattr(config, "url_groups", ()))
+            or url_group([entry.url], getattr(config, "url_groups", ()))
             or entry.group
         )
         kept.append(replace(entry, group=group))
@@ -134,6 +122,40 @@ def is_carried(entry: m3u.Entry, config: Config) -> bool:
         and not is_excluded(entry.name, config.exclude_channels)
         and not is_excluded_group(entry.group, config.exclude_groups)
     )
+
+
+def url_group(urls: Sequence[str], url_groups) -> str | None:
+    """Group for a channel whose URL matches one of the url_groups rules."""
+    for rule in url_groups:
+        for url in urls:
+            lowered = url.lower()
+            if any(token.lower() in lowered for token in rule.match):
+                return rule.name
+    return None
+
+
+def enforce_rules(channels: Iterable[Channel], config: Config) -> list[Channel]:
+    """Final safety net after merge: whatever path an entry took (source, previous playlist
+    or waiting list), every merged channel goes through the same rules — banned URLs and
+    excluded names are dropped, the group follows name- then URL-based rules."""
+    kept: list[Channel] = []
+    for ch in channels:
+        if is_excluded(ch.name, config.exclude_channels):
+            continue
+        urls = tuple(
+            u for u in ch.urls
+            if not m3u.is_vod_url(u, config.exclude_url_patterns)
+            and not (config.skip_vod_files and m3u.is_vod_file(u))
+        )
+        if not urls:
+            continue
+        group = (
+            classify_name(ch.name, config.name_groups)
+            or url_group(urls, getattr(config, "url_groups", ()))
+            or ch.group
+        )
+        kept.append(replace(ch, urls=urls, group=group))
+    return kept
 
 
 def choose_streams(
