@@ -171,6 +171,16 @@ def url_group(urls: Sequence[str], url_groups) -> str | None:
     return None
 
 
+
+def _clean_logo(logo: str | None) -> str:
+    """Drop logos that would corrupt the EXTINF line: data-URIs with markup,
+    unescaped quotes or angle brackets. An empty logo is always safe."""
+    if not logo:
+        return ""
+    if "<" in logo or "data:" in logo.lower() or '"' in logo:
+        return ""
+    return logo
+
 def enforce_rules(channels: Iterable[Channel], config: Config) -> list[Channel]:
     """Final safety net after merge: whatever path an entry took (source, previous playlist
     or waiting list), every merged channel goes through the same rules — banned URLs and
@@ -191,7 +201,7 @@ def enforce_rules(channels: Iterable[Channel], config: Config) -> list[Channel]:
             or url_group(urls, getattr(config, "url_groups", ()))
             or ch.group
         )
-        kept.append(replace(ch, urls=urls, group=group))
+        kept.append(replace(ch, urls=urls, group=group, logo=_clean_logo(ch.logo)))
     return kept
 
 
