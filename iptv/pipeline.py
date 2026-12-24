@@ -204,7 +204,8 @@ def apply_template(entries: Sequence[m3u.Entry], config: Config, base_dir: Path)
     channel is appended to the end of its category in alphabetical order, so the
     published layout never reshuffles between builds. Inside Кинозал only the
     brand lineup (MM, BCU, VF, Liberty...) is appended, anything else moves to the
-    dedicated unsorted group. Without a valid template file the playlist falls
+    dedicated unsorted group. New channels in every other category keep their
+    classified group and are appended to its end. Without a valid template file the playlist falls
     back to the config group order, alphabetical inside each group.
     """
     spec = load_template_spec(base_dir)
@@ -239,13 +240,19 @@ def apply_template(entries: Sequence[m3u.Entry], config: Config, base_dir: Path)
             )
             continue
         group = entry.group
-        patterns = brands_by_group.get(group, ())
-        brand = next((i for i, p in enumerate(patterns) if is_excluded(entry.name, (p,))), None)
-        if brand is None:
-            group = unsorted
-            bucket, idx = 0, 0
-        else:
-            bucket, idx = 1, brand
+        bucket, idx = 2, 0  # end of the category: new channels appended alphabetically
+        if group == "Кинозал":
+            # Only Кинозал gets the brand-unsorted treatment: a non-brand channel
+            # there is not part of any brand lineup, so it moves to the unsorted
+            # group instead of polluting the lineup. Every other category keeps
+            # its own classification — the channel stays in its real group.
+            patterns = brands_by_group.get(group, ())
+            brand = next((i for i, p in enumerate(patterns) if is_excluded(entry.name, (p,))), None)
+            if brand is None:
+                group = unsorted
+                bucket, idx = 0, 0
+            else:
+                bucket, idx = 1, brand
         decorated.append(
             (cat_index.get(group, len(cat_order)), bucket, idx, _norm_name(entry.name), replace(entry, group=group))
         )
