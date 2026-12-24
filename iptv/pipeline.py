@@ -36,7 +36,8 @@ def run(config: Config, base_dir: Path, force: bool = False) -> int:
     previous_entries = m3u.parse(output_path.read_text(encoding="utf-8")) if output_path.exists() else []
     carried = select_previous(previous_entries, config)
     retired_path = base_dir / config.retired_file
-    waiting = [
+    waiting = [r for r in load_retired(retired_path) if is_carried(r.entry, config)]
+    waiting_entries = [
         replace(
             r.entry,
             group=(
@@ -45,11 +46,10 @@ def run(config: Config, base_dir: Path, force: bool = False) -> int:
                 or r.entry.group
             ),
         )
-        for r in load_retired(retired_path)
-        if is_carried(r.entry, config)
+        for r in waiting
     ]
     log.info("  waiting list: %d channels", len(waiting))
-    channels = merge(select_entries(results, config) + carried + [r.entry for r in waiting])
+    channels = merge(select_entries(results, config) + carried + waiting_entries)
     log.info("Channels after filtering and merging: %d", len(channels))
 
     urls = [u for ch in channels for u in ch.urls]
