@@ -1210,7 +1210,16 @@
     "cinemahd*",
     "cinemania*",
     "nasheradiouk*",
-    "дождь*hdorig"
+    "дождь*hdorig",
+    "дождь hd orig",
+    "cinema hd*",
+    "radio 350*",
+    "radio aktual*",
+    "fonte tv*",
+    "info sport*",
+    "nashe radio ukt*",
+    "nova news*",
+    "kidsstars*"
   ],
   "skip_vod_files": true,
   "check": {
