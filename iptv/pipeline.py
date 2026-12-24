@@ -29,9 +29,36 @@ class BuildError(RuntimeError):
 
 UNSORTED_GROUP = "Не сортированные"
 
+_TEMPLATE: dict = {}
+
+
+def load_template_spec(base_dir: Path) -> dict:
+    """sort_order.json read once per process; an empty dict means no template file."""
+    if "spec" not in _TEMPLATE:
+        try:
+            spec = json.loads((base_dir / "sort_order.json").read_text(encoding="utf-8")) or {}
+        except (OSError, ValueError):
+            log.info("  sort_order.json not found or invalid — template sorting skipped")
+            spec = {}
+        _TEMPLATE["spec"] = spec
+        _TEMPLATE["protect"] = {_norm_name(n) for n in spec.get("protect", ())}
+    return _TEMPLATE["spec"]
+
+
+def _norm_name(name: str) -> str:
+    """Canonical key: lowercase, letters/digits/plus only."""
+    return "".join(ch for ch in name.lower() if ch.isalnum() or ch == "+")
+
+
+def _is_protected(name: str) -> bool:
+    """Channels from the template survive name-based drops, whatever path they take."""
+    return _norm_name(name) in _TEMPLATE.get("protect", set())
+
+
 
 def run(config: Config, base_dir: Path, force: bool = False) -> int:
     """Build the playlist; returns the number of channels written."""
+    load_template_spec(base_dir)
     results = asyncio.run(fetch_sources(config.sources))
     if not any(r.entries for r in results):
         raise BuildError("All sources failed, keeping the previous playlist")
@@ -83,7 +110,7 @@ def select_entries(results: Sequence[SourceResult], config: Config) -> list[m3u.
                 continue
             if m3u.is_vod_url(entry.url, config.exclude_url_patterns):
                 continue
-            if is_excluded(entry.name, config.exclude_channels):
+            if not _is_protected(entry.name) and is_excluded(entry.name, config.exclude_channels):
                 continue
             group = (
                 classify_name(entry.name, config.name_groups)
@@ -128,6 +155,7 @@ def is_carried(entry: m3u.Entry, config: Config) -> bool:
     )
     return (
         known_group
+        and not _is_protected(entry.name)
         and not is_excluded(entry.name, config.exclude_channels)
         and not is_excluded_group(entry.group, config.exclude_groups)
     )
@@ -149,7 +177,7 @@ def enforce_rules(channels: Iterable[Channel], config: Config) -> list[Channel]:
     excluded names are dropped, the group follows name- then URL-based rules."""
     kept: list[Channel] = []
     for ch in channels:
-        if is_excluded(ch.name, config.exclude_channels):
+        if not _is_protected(ch.name) and is_excluded(ch.name, config.exclude_channels):
             continue
         urls = tuple(
             u for u in ch.urls
@@ -169,43 +197,64 @@ def enforce_rules(channels: Iterable[Channel], config: Config) -> list[Channel]:
 
 
 def apply_template(entries: Sequence[m3u.Entry], config: Config, base_dir: Path) -> list[m3u.Entry]:
-    """Sort channels inside every group by the template from sort_order.json.
+    """Stable layout driven by sort_order.json (the эталон template).
 
-    The file maps group names to an ordered list of patterns (the brand lineup):
-    channels matching an earlier pattern come first, the rest go to the end of
-    their group. For groups listed in "unsorted_from" the channels that match
-    no pattern are moved into a dedicated group ("Не сортированные").
+    Categories and channel order come from the template. A channel listed in the
+    template keeps its slot forever and is placed in its template category; a new
+    channel is appended to the end of its category in alphabetical order, so the
+    published layout never reshuffles between builds. Inside Кинозал only the
+    brand lineup (MM, BCU, VF, Liberty...) is appended, anything else moves to the
+    dedicated unsorted group. Without a valid template file the playlist falls
+    back to the config group order, alphabetical inside each group.
     """
-    path = base_dir / "sort_order.json"
-    spec = None
-    try:
-        spec = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        log.info("  sort_order.json not found or invalid — template sorting skipped")
-    if not spec:
-        return list(entries)
+    spec = load_template_spec(base_dir)
+    channels_spec = spec.get("channels") or {}
+    if not channels_spec:
+        order = {g.name: i for i, g in enumerate(config.groups)}
+        return sorted(entries, key=lambda e: (order.get(e.group, len(order)), _norm_name(e.name)))
 
-    group_patterns: dict[str, Sequence[str]] = spec.get("brands", {})
-    unsorted_from = set(spec.get("unsorted_from", ()))
-    order_index = {g.name: i for i, g in enumerate(config.groups)}
-    order_index.setdefault(UNSORTED_GROUP, len(order_index))
+    cat_order = list(spec.get("category_order") or [g.name for g in config.groups])
+    for g in config.groups:
+        if g.name not in cat_order:
+            cat_order.append(g.name)
+    unsorted = spec.get("unsorted_group") or UNSORTED_GROUP
+    if unsorted not in cat_order:
+        cat_order.append(unsorted)
+    cat_index = {name: i for i, name in enumerate(cat_order)}
+
+    slots: dict[str, tuple[str, int]] = {}
+    for cat, names in channels_spec.items():
+        for i, name in enumerate(names):
+            slots.setdefault(_norm_name(name), (cat, i))
+
+    brands_by_group = {"Кинозал": tuple(spec.get("kinozal_brands") or ())}
 
     decorated = []
     for entry in entries:
+        slot = slots.get(_norm_name(entry.name))
+        if slot is not None:
+            group, idx = slot
+            decorated.append(
+                (cat_index.get(group, len(cat_order)), 0, idx, _norm_name(entry.name), replace(entry, group=group))
+            )
+            continue
         group = entry.group
-        patterns = tuple(group_patterns.get(group, ()))
-        idx = next((i for i, p in enumerate(patterns) if is_excluded(entry.name, (p,))), None)
-        if idx is None and unsorted_from and group in unsorted_from:
-            group = UNSORTED_GROUP
-            idx = len(patterns)
+        patterns = brands_by_group.get(group, ())
+        brand = next((i for i, p in enumerate(patterns) if is_excluded(entry.name, (p,))), None)
+        if brand is None:
+            group = unsorted
+            bucket, idx = 0, 0
+        else:
+            bucket, idx = 1, brand
         decorated.append(
-            (order_index.get(group, len(order_index)), idx if idx is not None else len(patterns), entry.name.lower(), replace(entry, group=group))
+            (cat_index.get(group, len(cat_order)), bucket, idx, _norm_name(entry.name), replace(entry, group=group))
         )
-    decorated.sort(key=lambda item: item[:3])
-    result = [item[3] for item in decorated]
-    moved = sum(1 for item in decorated if item[3].group == UNSORTED_GROUP)
+
+    decorated.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
+    result = [item[4] for item in decorated]
+    moved = sum(1 for item in decorated if item[4].group == unsorted)
     if moved:
-        log.info("  template: %d channels moved to %s", moved, UNSORTED_GROUP)
+        log.info("  template: %d channels moved to %s", moved, unsorted)
     return result
 
 
