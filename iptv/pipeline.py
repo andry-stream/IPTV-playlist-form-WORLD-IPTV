@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 from dataclasses import replace
 from pathlib import Path
@@ -24,6 +25,9 @@ log = logging.getLogger(__name__)
 
 class BuildError(RuntimeError):
     """The build produced something that must not be published."""
+
+
+UNSORTED_GROUP = "Не сортированные"
 
 
 def run(config: Config, base_dir: Path, force: bool = False) -> int:
@@ -54,6 +58,7 @@ def run(config: Config, base_dir: Path, force: bool = False) -> int:
     health_path = base_dir / config.health_file
     health = update_health(load_health(health_path), checks, config.check.history_size)
     picked = choose_streams(channels, health, config.check.grace_fails, [g.name for g in config.groups])
+    picked = apply_template(picked, config, base_dir)
     final = add_guide_info(picked, config)
 
     previous = len(previous_entries)
@@ -117,8 +122,12 @@ def select_previous(entries: Sequence[m3u.Entry], config: Config) -> list[m3u.En
 
 def is_carried(entry: m3u.Entry, config: Config) -> bool:
     """An already published entry still fits the current config (group exists, nothing excludes it)."""
-    return (
+    known_group = (
         any(g.name == entry.group for g in config.groups)
+        or entry.group == UNSORTED_GROUP
+    )
+    return (
+        known_group
         and not is_excluded(entry.name, config.exclude_channels)
         and not is_excluded_group(entry.group, config.exclude_groups)
     )
@@ -156,6 +165,48 @@ def enforce_rules(channels: Iterable[Channel], config: Config) -> list[Channel]:
         )
         kept.append(replace(ch, urls=urls, group=group))
     return kept
+
+
+
+def apply_template(entries: Sequence[m3u.Entry], config: Config, base_dir: Path) -> list[m3u.Entry]:
+    """Sort channels inside every group by the template from sort_order.json.
+
+    The file maps group names to an ordered list of patterns (the brand lineup):
+    channels matching an earlier pattern come first, the rest go to the end of
+    their group. For groups listed in "unsorted_from" the channels that match
+    no pattern are moved into a dedicated group ("Не сортированные").
+    """
+    path = base_dir / "sort_order.json"
+    spec = None
+    try:
+        spec = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        log.info("  sort_order.json not found or invalid — template sorting skipped")
+    if not spec:
+        return list(entries)
+
+    group_patterns: dict[str, Sequence[str]] = spec.get("brands", {})
+    unsorted_from = set(spec.get("unsorted_from", ()))
+    order_index = {g.name: i for i, g in enumerate(config.groups)}
+    order_index.setdefault(UNSORTED_GROUP, len(order_index))
+
+    decorated = []
+    for entry in entries:
+        group = entry.group
+        patterns = tuple(group_patterns.get(group, ()))
+        idx = next((i for i, p in enumerate(patterns) if is_excluded(entry.name, (p,))), None)
+        if idx is None and unsorted_from and group in unsorted_from:
+            group = UNSORTED_GROUP
+            idx = len(patterns)
+        decorated.append(
+            (order_index.get(group, len(order_index)), idx if idx is not None else len(patterns), entry.name.lower(), replace(entry, group=group))
+        )
+    decorated.sort(key=lambda item: item[:3])
+    result = [item[3] for item in decorated]
+    moved = sum(1 for item in decorated if item[3].group == UNSORTED_GROUP)
+    if moved:
+        log.info("  template: %d channels moved to %s", moved, UNSORTED_GROUP)
+    return result
 
 
 def choose_streams(
