@@ -1196,7 +1196,21 @@
     "topmoment live",
     "topmomentlive",
     "dc",
-    "rutubetv*"
+    "rutubetv*",
+    "igrocomp*",
+    "topmoment*",
+    "*novanews*",
+    "*kidsstars*",
+    "dasding*",
+    "radio350*",
+    "radioaktual*",
+    "fontetv*",
+    "infosport*",
+    "pro100*",
+    "cinemahd*",
+    "cinemania*",
+    "nasheradiouk*",
+    "дождьhdorig"
   ],
   "skip_vod_files": true,
   "check": {
@@ -1227,9 +1241,28 @@
     "anwap",
     "ruruvideo",
     "kinoleha",
-    "ashdi"
+    "ashdi",
+    "kinowalk"
   ],
   "name_groups": [
+    {
+      "name": "Музыка",
+      "match": [
+        "music",
+        "музык",
+        "radio",
+        "record",
+        "bridge",
+        "fon",
+        "amgradio*",
+        "amg radio*",
+        "musicbox*",
+        "music box*",
+        "*musicbox*",
+        "*music*",
+        "*radio*"
+      ]
+    },
     {
       "name": "Кинозал",
       "match": [
@@ -1382,24 +1415,6 @@
       "match": [
         "news",
         "новост"
-      ]
-    },
-    {
-      "name": "Музыка",
-      "match": [
-        "music",
-        "музык",
-        "radio",
-        "record",
-        "bridge",
-        "fon",
-        "amgradio*",
-        "amg radio*",
-        "musicbox*",
-        "music box*",
-        "*musicbox*",
-        "*music*",
-        "*radio*"
       ]
     },
     {
