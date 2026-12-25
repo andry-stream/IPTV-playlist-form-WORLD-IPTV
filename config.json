@@ -1259,7 +1259,15 @@
     "beetv*",
     "sportplusqazaqstan*",
     "novorossiya*",
-    "oplot*"
+    "oplot*",
+    "суспільне*",
+    "сетанта+*",
+    "квс*",
+    "142eurosport*",
+    "143eurosport*",
+    "obshchestvennoe*",
+    "мтрк*",
+    "tht*"
   ],
   "skip_vod_files": true,
   "check": {
