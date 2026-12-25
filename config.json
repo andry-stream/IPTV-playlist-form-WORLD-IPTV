@@ -135,6 +135,22 @@
     {
       "name": "kittv-rus",
       "url": "https://kittv.ru/rus.m3u"
+    },
+    {
+      "name": "iptv-org-ru",
+      "url": "https://iptv-org.github.io/iptv/countries/ru.m3u"
+    },
+    {
+      "name": "iptv-org-rus",
+      "url": "https://iptv-org.github.io/iptv/languages/rus.m3u"
+    },
+    {
+      "name": "fermata-ru",
+      "url": "https://raw.githubusercontent.com/AndreyPavlenko/Fermata/refs/heads/master/iptv/ru.m3u"
+    },
+    {
+      "name": "loganettv-all",
+      "url": "https://loganettv.vercel.app/all.m3u"
     }
   ],
   "groups": [
@@ -1270,7 +1286,11 @@
     "tht*",
     "ювелирочка*",
     "витрина*",
-    "настоящее время*"
+    "настоящее время*",
+    "izvestia*",
+    "russia-24*",
+    "krik-tv*",
+    "astrahan 24*"
   ],
   "skip_vod_files": true,
   "check": {
