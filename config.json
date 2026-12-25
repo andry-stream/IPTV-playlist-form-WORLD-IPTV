@@ -167,6 +167,30 @@
     {
       "name": "iptv-org-movies",
       "url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+    },
+    {
+      "name": "ngrch-iptv",
+      "url": "https://ngrch.github.io/iptv/ru_full.m3u"
+    },
+    {
+      "name": "webarmen-auto",
+      "url": "https://webarmen.com/my/iptv/auto.nogrp.m3u"
+    },
+    {
+      "name": "iptvmaster-kino",
+      "url": "https://iptvmaster.ru/kinokanaly.m3u"
+    },
+    {
+      "name": "freetv-movies",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_zz_movies.m3u8"
+    },
+    {
+      "name": "iptv-org-series",
+      "url": "https://iptv-org.github.io/iptv/categories/series.m3u"
+    },
+    {
+      "name": "sesukyothole-iptv",
+      "url": "https://raw.githubusercontent.com/sesukyothole/IPTV2026/main/New_List.m3u"
     }
   ],
   "groups": [
@@ -1333,7 +1357,8 @@
     "viva russia rut*",
     "смайл",
     "смайл тв*",
-    "smile tv*"
+    "smile tv*",
+    "ntv (russia) +*"
   ],
   "skip_vod_files": true,
   "check": {
@@ -1547,7 +1572,9 @@
         "vf фильмы ссср",
         "vf*фильмыссср",
         "citrus",
-        "триколор*"
+        "триколор*",
+        "зал ?",
+        "зал ??"
       ]
     },
     {
@@ -1583,6 +1610,13 @@
         "спорт",
         "mma",
         "tvsboxing*"
+      ]
+    },
+    {
+      "name": "Кино",
+      "match": [
+        "syfy*",
+        "usa network*"
       ]
     }
   ],
